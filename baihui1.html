@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>百惠百货 | 平价好物 一站购齐</title>
+    <!-- 使用 Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f8f9fc;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        /* 顶部导航条 */
+        .top-bar {
+            background: white;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 14px 0;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c7da0, #61a5c2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 0.75rem;
+            color: #5e6f8d;
+            margin-top: 2px;
+        }
+
+        .tagline {
+            background: #eef2f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #2c7da0;
+            font-weight: 500;
+        }
+
+        .tagline i {
+            margin-right: 6px;
+        }
+
+        /* Hero 头图区 */
+        .hero {
+            background: linear-gradient(105deg, #e9f0f5 0%, #d9e4ec 100%);
+            border-radius: 32px;
+            margin: 28px 0 32px;
+            padding: 36px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-text h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e4663;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+            color: #2c3e50;
+            max-width: 500px;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,240,0.7);
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #2c7da0;
+        }
+
+        /* 分类快捷入口 (装饰) */
+        .categories-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+
+        .cat-chip {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #2c7da0;
+            transition: all 0.2s;
+            cursor: default;
+            border: 1px solid #e2e8f0;
+        }
+
+        .cat-chip i {
+            margin-right: 6px;
+        }
+
+        .cat-chip:hover {
+            background: #eef2ff;
+            border-color: #bdd3e6;
+            transform: translateY(-2px);
+        }
+
+        /* 商品区域通用 */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 48px 0 20px 0;
+            border-left: 6px solid #2c7da0;
+            padding-left: 18px;
+            color: #1f3b4c;
+        }
+
+        .section-title span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #6c86a3;
+            margin-left: 12px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* 卡片样式 */
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.25s ease;
+            border: 1px solid #edf2f7;
+            cursor: default;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbdde9;
+        }
+
+        .card-icon {
+            background: #f4f9fe;
+            text-align: center;
+            padding: 28px 0 16px;
+            font-size: 3rem;
+            color: #2c7da0;
+        }
+
+        .card-info {
+            padding: 18px 18px 22px;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1e2f3e;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e67e22;
+            margin: 12px 0 6px;
+        }
+
+        .product-price small {
+            font-size: 0.85rem;
+            font-weight: normal;
+            color: #7f8c8d;
+        }
+
+        .product-desc {
+            color: #5a6e85;
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+            border-top: 1px solid #ecf3f9;
+            padding-top: 12px;
+        }
+
+        .btn-buy {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px 0;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-buy:hover {
+            background: #1f5e7a;
+            transform: scale(0.98);
+        }
+
+        /* 底部 */
+        footer {
+            background: #1e2f3e;
+            color: #cddfe7;
+            margin-top: 70px;
+            padding: 32px 0 24px;
+            text-align: center;
+            border-radius: 32px 32px 0 0;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.85rem;
+        }
+
+        /* Toast 通知 */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1f2f3e;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.2s ease;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            background: rgba(30,47,62,0.95);
+            white-space: nowrap;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+
+        /* 响应式 */
+        @media (max-width: 700px) {
+            .container {
+                padding: 0 18px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .product-grid {
+                gap: 18px;
+            }
+            .toast-msg {
+                white-space: nowrap;
+                font-size: 0.8rem;
+                padding: 8px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container nav">
+        <div class="logo">
+            <h1>百惠百货 <i class="fas fa-store"></i></h1>
+            <p>品质生活 · 平价优选</p>
+        </div>
+        <div class="tagline">
+            <i class="fas fa-truck-fast"></i> 全场满59包邮 | 今日特惠
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Hero 宣传区 -->
+    <div class="hero">
+        <div class="hero-text">
+            <h2>日用百货一站式集市</h2>
+            <p>塑料制品 | 五金工具 | 夏季潮服 | 宗教用品 | 实用小家电</p>
+            <p style="font-size: 0.9rem; margin-top: 12px;">⚡ 实惠价格，精选好物，每日低价</p>
+        </div>
+        <div class="hero-badge">
+            <i class="fas fa-hand-holding-heart"></i> 口碑好店 · 安心选购
+        </div>
+    </div>
+
+    <!-- 分类快速标签 (装饰交互) -->
+    <div class="categories-strip">
+        <div class="cat-chip"><i class="fas fa-fill-drip"></i> 塑料制品 8-40元</div>
+        <div class="cat-chip"><i class="fas fa-tools"></i> 五金工具 15-50元</div>
+        <div class="cat-chip"><i class="fas fa-tshirt"></i> 夏季服装 15-35元</div>
+        <div class="cat-chip"><i class="fas fa-pray"></i> 宗教用品 5-30元</div>
+        <div class="cat-chip"><i class="fas fa-plug"></i> 小家电 20-60元</div>
+    </div>
+
+    <!-- ================= 商品列表 ================= -->
+    <!-- 1. 日用塑料制品 -->
+    <div class="section-title">
+        日用塑料制品 <span>结实耐用 居家必备 · 8-40元</span>
+    </div>
+    <div class="product-grid" id="plastic-goods">
+        <!-- 塑料盆 -->
+        <div class="product-card" data-name="加厚塑料盆" data-price="12">
+            <div class="card-icon"><i class="fas fa-bath"></i></div>
+            <div class="card-info">
+                <div class="product-name">加厚塑料盆</div>
+                <div class="product-price">¥12 <small>/个</small></div>
+                <div class="product-desc">防滑耐用，多色可选，家用洗衣/洗脸超实用</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <!-- 水桶 -->
+        <div class="product-card" data-name="手提塑料水桶" data-price="18">
+            <div class="card-icon"><i class="fas fa-fill"></i></div>
+            <div class="card-info">
+                <div class="product-name">手提塑料水桶</div>
+                <div class="product-price">¥18 <small>/只</small></div>
+                <div class="product-desc">大容量16L，加厚提手，耐摔耐磨</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <!-- 收纳箱 -->
+        <div class="product-card" data-name="透明收纳箱" data-price="32">
+            <div class="card-icon"><i class="fas fa-box-open"></i></div>
+            <div class="card-info">
+                <div class="product-name">透明收纳箱</div>
+                <div class="product-price">¥32 <small>/中号</small></div>
+                <div class="product-desc">衣物玩具收纳，带盖防尘，空间利用率高</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 五金工具 -->
+    <div class="section-title">
+        五金工具 <span>精工品质 家修好帮手 · 15-50元/套</span>
+    </div>
+    <div class="product-grid" id="tools-goods">
+        <div class="product-card" data-name="螺丝刀套装" data-price="28">
+            <div class="card-icon"><i class="fas fa-screwdriver"></i></div>
+            <div class="card-info">
+                <div class="product-name">螺丝刀套装(6件套)</div>
+                <div class="product-price">¥28 <small>/套</small></div>
+                <div class="product-desc">十字一字+磁性手柄，拆装家电手机无忧</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="省力钳子" data-price="19">
+            <div class="card-icon"><i class="fas fa-cut"></i></div>
+            <div class="card-info">
+                <div class="product-name">多功能钢丝钳</div>
+                <div class="product-price">¥19 <small>/把</small></div>
+                <div class="product-desc">8英寸铬钒钢，剪切强劲，防锈耐用</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="活动扳手" data-price="35">
+            <div class="card-icon"><i class="fas fa-wrench"></i></div>
+            <div class="card-info">
+                <div class="product-name">高碳钢活动扳手</div>
+                <div class="product-price">¥35 <small>/把</small></div>
+                <div class="product-desc">12寸开口范围大，水暖维修必备</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. 夏季服装 -->
+    <div class="section-title">
+        夏季服装 <span>清凉舒适 潮流百搭 · 15-35元</span>
+    </div>
+    <div class="product-grid" id="clothing-goods">
+        <div class="product-card" data-name="纯棉印花T恤" data-price="25">
+            <div class="card-icon"><i class="fas fa-tshirt"></i></div>
+            <div class="card-info">
+                <div class="product-name">纯棉印花T恤</div>
+                <div class="product-price">¥25 <small>/件</small></div>
+                <div class="product-desc">男女同款，吸汗透气，多色可选</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="休闲短裤" data-price="22">
+            <div class="card-icon"><i class="fas fa-umbrella-beach"></i></div>
+            <div class="card-info">
+                <div class="product-name">运动休闲短裤</div>
+                <div class="product-price">¥22 <small>/条</small></div>
+                <div class="product-desc">松紧腰速干面料，居家运动都惬意</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="EVA防滑拖鞋" data-price="18">
+            <div class="card-icon"><i class="fas fa-shoe-prints"></i></div>
+            <div class="card-info">
+                <div class="product-name">EVA防滑拖鞋</div>
+                <div class="product-price">¥18 <small>/双</small></div>
+                <div class="product-desc">柔软静音，久穿不臭，浴室防滑首选</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. 宗教用品 -->
+    <div class="section-title">
+        宗教用品 <span>净心供养 庄重祥和 · 5-30元</span>
+    </div>
+    <div class="product-grid" id="religious-goods">
+        <div class="product-card" data-name="檀木佛珠手串" data-price="16">
+            <div class="card-icon"><i class="fas fa-hands-praying"></i></div>
+            <div class="card-info">
+                <div class="product-name">檀木佛珠手串</div>
+                <div class="product-price">¥16 <small>/串</small></div>
+                <div class="product-desc">天然檀香，颗颗圆润，念珠修心</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="纯天然线香" data-price="8">
+            <div class="card-icon"><i class="fas fa-leaf"></i></div>
+            <div class="card-info">
+                <div class="product-name">纯天然线香</div>
+                <div class="product-price">¥8 <small>/筒</small></div>
+                <div class="product-desc">檀香/沉香，清新安神，约50支装</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="拜佛跪垫/拜垫" data-price="28">
+            <div class="card-icon"><i class="fas fa-praying-hands"></i></div>
+            <div class="card-info">
+                <div class="product-name">加厚拜佛跪垫</div>
+                <div class="product-price">¥28 <small>/个</small></div>
+                <div class="product-desc">高弹海绵+棉麻布面，防滑底，舒适礼佛</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. 小家电 -->
+    <div class="section-title">
+        实用小家电 <span>轻巧便携 品质生活 · 20-60元</span>
+    </div>
+    <div class="product-grid" id="appliance-goods">
+        <div class="product-card" data-name="强光手电筒" data-price="25">
+            <div class="card-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="card-info">
+                <div class="product-name">强光LED手电筒</div>
+                <div class="product-price">¥25 <small>/个</small></div>
+                <div class="product-desc">三档调光，USB充电，户外应急必备</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="台式电风扇" data-price="49">
+            <div class="card-icon"><i class="fas fa-fan"></i></div>
+            <div class="card-info">
+                <div class="product-name">机械台式电风扇</div>
+                <div class="product-price">¥49 <small>/台</small></div>
+                <div class="product-desc">12英寸大风量，低噪节能，三档风速</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+        <div class="product-card" data-name="一转多插座" data-price="30">
+            <div class="card-icon"><i class="fas fa-plug"></i></div>
+            <div class="card-info">
+                <div class="product-name">多功能转换插座</div>
+                <div class="product-price">¥30 <small>/个</small></div>
+                <div class="product-desc">3USB+3插孔，独立开关，阻燃材质</div>
+                <button class="btn-buy"><i class="fas fa-cart-plus"></i> 立即购买</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-copyright"></i> 2025 百惠百货 | 用心选好物 价格透明 放心购</p>
+        <p style="margin-top: 10px;">📞 客服微信: baihuimall | 售后无忧</p>
+        <p style="margin-top: 6px; font-size: 0.75rem;">* 所示价格均为参考价，实际以订单为准，本商城为展示demo</p>
+    </div>
+</footer>
+
+<!-- Toast 通知容器 -->
+<div id="toastMsg" class="toast-msg">🛒 已加入购物车</div>
+
+<script>
+    (function() {
+        // 获取所有购买按钮，添加点击反馈 + 商品名提示
+        const buyBtns = document.querySelectorAll('.btn-buy');
+        const toast = document.getElementById('toastMsg');
+        
+        function showToast(message) {
+            toast.textContent = message || '✨ 已添加至购物车';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+        
+        // 为每个按钮绑定事件，读取所在卡片的商品名称和价格
+        buyBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const card = btn.closest('.product-card');
+                if (card) {
+                    // 获取商品名称和价格（从data属性或DOM中提取）
+                    let productName = card.getAttribute('data-name');
+                    let productPrice = card.getAttribute('data-price');
+                    // 如果没有data属性，则从内部提取(为了稳健)
+                    if (!productName) {
+                        const nameDiv = card.querySelector('.product-name');
+                        if (nameDiv) productName = nameDiv.innerText.trim();
+                    }
+                    if (!productPrice) {
+                        const priceDiv = card.querySelector('.product-price');
+                        if (priceDiv) {
+                            let rawPrice = priceDiv.innerText;
+                            let match = rawPrice.match(/¥(\d+(\.\d+)?)/);
+                            if (match) productPrice = match[1];
+                        }
+                    }
+                    const msg = `✅ 已将「${productName || '商品'}」加入购物车  ¥${productPrice || '?'}`;
+                    showToast(msg);
+                } else {
+                    showToast('🛍️ 商品已加入购物车');
+                }
+                // 简单动画反馈：按钮微效
+                btn.style.transform = 'scale(0.96)';
+                setTimeout(() => { btn.style.transform = ''; }, 150);
+            });
+        });
+        
+        // 给所有卡片加上data-name和data-price，方便未设置时备用，这里从页面结构二次补充确保
+        const allCards = document.querySelectorAll('.product-card');
+        const productDataMap = {
+            "加厚塑料盆": 12, "手提塑料水桶": 18, "透明收纳箱": 32,
+            "螺丝刀套装(6件套)": 28, "多功能钢丝钳": 19, "高碳钢活动扳手": 35,
+            "纯棉印花T恤": 25, "运动休闲短裤": 22, "EVA防滑拖鞋": 18,
+            "檀木佛珠手串": 16, "纯天然线香": 8, "加厚拜佛跪垫": 28,
+            "强光LED手电筒": 25, "机械台式电风扇": 49, "多功能转换插座": 30
+        };
+        allCards.forEach(card => {
+            if (!card.getAttribute('data-name')) {
+                const nameEl = card.querySelector('.product-name');
+                if (nameEl) {
+                    let name = nameEl.innerText.trim();
+                    card.setAttribute('data-name', name);
+                    let priceVal = productDataMap[name];
+                    if (priceVal) card.setAttribute('data-price', priceVal);
+                    else {
+                        // 兜底提取价格
+                        const priceSpan = card.querySelector('.product-price');
+                        if (priceSpan) {
+                            let priceText = priceSpan.innerText;
+                            let match = priceText.match(/¥(\d+)/);
+                            if (match) card.setAttribute('data-price', match[1]);
+                        }
+                    }
+                }
+            }
+            if (!card.getAttribute('data-price')) {
+                const priceSpan = card.querySelector('.product-price');
+                if (priceSpan) {
+                    let priceText = priceSpan.innerText;
+                    let match = priceText.match(/¥(\d+(\.\d+)?)/);
+                    if (match) card.setAttribute('data-price', match[1]);
+                }
+            }
+        });
+    })();
+</script>
+</body>
+</html>
